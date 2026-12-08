@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f4ee;
+  --ink: #201a18;
+  --muted: #62534e;
+  --red: #9c2e34;
+  --rule: #d3c5ba;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  border-top: .5rem solid var(--red);
+}
+
+main,
+.disclosure {
+  width: min(72rem, calc(100% - clamp(2rem, 5vw, 3rem)));
+  margin-inline: auto;
+}
+
+main {
+  display: grid;
+  gap: 1.1rem;
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+h1,
+h2,
+p,
+figure,
+dl {
+  margin: 0;
+}
+
+h1 {
+  font-family: "Arial Black", system-ui, sans-serif;
+  font-size: clamp(1.85rem, 7.2vw, 3.8rem);
+  white-space: nowrap;
+  font-weight: 950;
+  letter-spacing: -.075em;
+  line-height: .94;
+}
+
+h1 span {
+  font-size: 1.12em;
+  display: block;
+  color: var(--red);
+}
+
+.intro {
+  margin-top: .85rem;
+  max-width: 55ch;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.modes dl {
+  margin-top: .65rem;
+}
+
+dt {
+  border-top: 1px solid var(--rule);
+  padding-top: .5rem;
+  color: var(--red);
+  font-weight: 750;
+}
+
+dd {
+  margin: .1rem 0 .55rem;
+}
+
+dd:last-child {
+  margin-bottom: 0;
+}
+
+.requirements {
+  border-left: .25rem solid var(--red);
+  padding: .65rem .85rem;
+  background: #efe3db;
+}
+
+.requirements p,
+.disclosure p {
+  margin-top: .45rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.download,
+.secondary-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .7rem 1.15rem;
+  border-radius: .2rem;
+  background: var(--red);
+  color: white;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.download:hover {
+  background: #792129;
+}
+
+.secondary-action {
+  border: 1px solid var(--red);
+  background: transparent;
+  color: var(--red);
+}
+
+.secondary-action:hover {
+  background: #efe3db;
+}
+
+.download:focus-visible,
+.secondary-action:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.downloads,
+.comic-column {
+  --note-margin: .45rem;
+  --note-line-height: 1.4rem;
+}
+
+.download-note {
+  margin-top: var(--note-margin);
+  line-height: var(--note-line-height);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.comic {
+  --frame-padding: var(--frame-padding);
+  --frame-shadow: .45rem;
+  width: min(100%, 24rem, 40svh);
+  margin-inline: auto;
+  padding: var(--frame-padding);
+  border: 1px solid var(--ink);
+  background: white;
+  box-shadow: var(--frame-shadow) var(--frame-shadow) 0 var(--red);
+}
+
+.comic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.disclosure {
+  border-top: 1px solid var(--rule);
+  padding-block: .85rem 1.25rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.disclosure p {
+  max-width: 85ch;
+}
+
+@media (min-width: 52rem) {
+  main {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+  }
+
+  main > :not(.comic-column) {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .comic-column {
+    grid-area: 1 / 2 / span 4;
+    container-type: size;
+  }
+
+  .comic {
+    width: min(100%, 30rem, 49svh);
+    /* Fit the original comic proportions above the download note. */
+    --frame-inset: calc(2 * var(--frame-padding) + 2px);
+    --image-height: calc(100cqh - var(--note-margin) - var(--note-line-height) - var(--frame-inset) - var(--frame-shadow));
+    width: min(calc(100% - var(--frame-shadow)), calc(var(--image-height) * 4118 / 6580 + var(--frame-inset)));
+  }
+}
+
+@media (min-width: 52rem) and (min-height: 68rem) {
+  main {
+    row-gap: 1.7rem;
+    padding-block: 3.25rem 2.75rem;
+  }
+
+  .intro {
+    margin-top: 1.15rem;
+  }
+
+  dt {
+    padding-top: .7rem;
+  }
+
+  dd {
+    margin-bottom: .75rem;
+  }
+
+  .requirements {
+    padding-block: .85rem;
+  }
+
+  .disclosure {
+    padding-top: 1.2rem;
+  }
+}
